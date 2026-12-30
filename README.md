@@ -9,7 +9,7 @@
 
 The [Social Media MCP server](https://semust.com/en/features/mcp/social-media-mcp?utm_source=github&utm_medium=referral&utm_campaign=social-media-mcp&utm_content=intro) lets Claude, Claude Code and Cursor write your posts, check them against each platform's rules, and save them as drafts, schedule them or publish them through Semust. Run your LinkedIn profile and company page calendar from chat: list what is queued, move a post, retry a failed one.
 
-**You stay in control.** Every post is a dry run first: the assistant shows the exact text, destinations, time and warnings, and schedules nothing until you say yes. LinkedIn works today; Facebook Pages and Instagram open after Meta's review. It is part of [Semust](https://semust.com/en?utm_source=github&utm_medium=referral&utm_campaign=social-media-mcp&utm_content=intro), the SEO and analytics platform behind the data.
+**You stay in control.** Every post is a dry run first: the assistant shows the exact text, destinations, time and warnings, and schedules nothing until you say yes. LinkedIn, Facebook Pages and Instagram all work; Facebook and Instagram are open to everyone in beta since 7 December 2026. It is part of [Semust](https://semust.com/en?utm_source=github&utm_medium=referral&utm_campaign=social-media-mcp&utm_content=intro), the SEO and analytics platform behind the data.
 
 > [!NOTE]
 > This repository contains no server code. It is a ready-made setup for the open-source [Semust MCP server](https://github.com/Semust-com/semust-mcp) that loads only the 9 tools you need here, with `SEMUST_MCP_TOOLSETS=social`. Copy a config from [`configs/`](configs), add your key and path, and restart your client.
@@ -158,7 +158,7 @@ Open a new chat and ask **"Show me my Semust projects"**. The assistant calls `l
 
 ### Adding more Semust tools later
 
-`SEMUST_MCP_TOOLSETS` takes a comma-separated list, so one server can cover several sources: for example `"gsc,ga,gads"` for Search Console, Analytics and Ads together. `list_projects` is always included. Unset, empty or `all` loads all 82 tools, and a misspelt family name also loads everything (with a warning), so a typo never hides tools.
+`SEMUST_MCP_TOOLSETS` takes a comma-separated list, so one server can cover several sources: for example `"gsc,ga,gads"` for Search Console, Analytics and Ads together. `list_projects` is always included. Unset, empty or `all` loads every tool, and a misspelt family name also loads everything (with a warning), so a typo never hides tools.
 
 | Family | Tools | Family | Tools |
 | --- | --- | --- | --- |
@@ -190,14 +190,14 @@ With `SEMUST_MCP_TOOLSETS=social` the server registers these 9 tools. Every para
 | `social_update_post` | Changes only the fields you pass on a draft or scheduled post. | Writes · asks you first |
 | `social_delete_post` | Deletes a post and cancels its deliveries that are not published yet. | Writes · asks you first |
 | `social_retry_post` | Re-queues failed deliveries; already published ones are left alone. | Writes · asks you first |
-| `social_import_media` | Uploads an image (or a PDF for LinkedIn) from a public URL. | Writes · asks you first |
+| `social_import_media` | Uploads an image, a PDF for LinkedIn or an MP4 video from a public URL. | Writes · asks you first |
 
 ## Requirements
 
 - [Python 3.10 or newer](https://www.python.org/downloads/) and semust-mcp **1.9.0 or newer**.
 - An MCP client: [Claude Desktop](https://claude.ai/download), [Claude Code](https://claude.com/claude-code), [Cursor](https://cursor.com) or any client that runs stdio servers.
 - A [Semust account](https://app.semust.com/register?utm_source=github&utm_medium=referral&utm_campaign=social-media-mcp&utm_content=requirements) with an active plan; the trial counts.
-- A **LinkedIn** account connected to the project in Semust (Social Media). Your profile and the company pages you manage become destinations. Facebook Pages and Instagram can be connected, but posting to them opens after Meta's review.
+- A **LinkedIn**, **Facebook Pages** or **Instagram** account connected to the project in Semust (Social Media). On LinkedIn your profile and the company pages you manage become destinations.
 - An **MCP key with "Can post to social media" switched on**. Keys without it can only use the three read tools, and the older account API key cannot use the social tools at all.
 
 ## Security
@@ -225,11 +225,11 @@ More detail: [Semust MCP security guide](https://semust.com/en/docs/mcp/guides/s
 | Problem | Fix |
 | --- | --- |
 | The server does not appear | Quit the client completely and reopen it. Check that the path in `args` is absolute and that `python3` runs in a terminal. |
-| You see all 82 tools, not 9 | Your semust-mcp copy is older than 1.9.0. Run `git pull` in its folder and restart the client. |
+| You see all 90 tools, not 9 | Your semust-mcp copy is older than 1.9.0. Run `git pull` in its folder and restart the client. |
 | "Invalid API key" (401) | Copy the key again from Settings → MCP Setup; it may have expired or been revoked. |
 | "User not active" (403) | The Semust account needs an active plan or trial. |
 | `scoped_key_required` or `write_scope_required` | Create an MCP key with "Can post to social media" switched on, put it in your config and restart the client. |
-| `platform_coming_soon` | Facebook and Instagram posting opens after Meta's review; LinkedIn works now. |
+| `platform_coming_soon` | That platform is not open to your account yet. Facebook Pages and Instagram are open to everyone (beta) since 2026-12-07; connect them in Semust > Sosyal Medya. |
 | `No module named 'mcp.server.fastmcp'` | Update semust-mcp (`git pull`) and run `pip install -U -r requirements.txt`. |
 
 More fixes: [Semust MCP troubleshooting](https://semust.com/en/docs/mcp/guides/troubleshooting?utm_source=github&utm_medium=referral&utm_campaign=social-media-mcp&utm_content=troubleshooting).
@@ -242,7 +242,7 @@ MCP tools that let Claude write and schedule your posts through Semust: three re
 
 ### Which platforms are supported?
 
-LinkedIn now: your profile and the company pages you manage. Facebook Pages and Instagram open after Meta's review; until then the server answers `platform_coming_soon` for them.
+LinkedIn (your profile and the company pages you manage), Facebook Pages and Instagram. Facebook and Instagram are open to everyone in beta since 7 December 2026; a platform not yet open to your account answers `platform_coming_soon`.
 
 ### Can Claude post without me knowing?
 
@@ -263,7 +263,7 @@ The Semust MCP server is free and open source under the MIT license. The data it
 ## Learn more
 
 - [Social Media MCP product page](https://semust.com/en/features/mcp/social-media-mcp?utm_source=github&utm_medium=referral&utm_campaign=social-media-mcp&utm_content=learn_more) · [Türkçe sayfa](https://semust.com/ozellikler/mcp/sosyal-medya-mcp?utm_source=github&utm_medium=referral&utm_campaign=social-media-mcp&utm_content=learn_more)
-- [Semust MCP: all 82 tools on one page](https://semust.com/en/features/mcp?utm_source=github&utm_medium=referral&utm_campaign=social-media-mcp&utm_content=learn_more) · [Türkçe](https://semust.com/ozellikler/mcp?utm_source=github&utm_medium=referral&utm_campaign=social-media-mcp&utm_content=learn_more)
+- [Semust MCP: all 90 tools on one page](https://semust.com/en/features/mcp?utm_source=github&utm_medium=referral&utm_campaign=social-media-mcp&utm_content=learn_more) · [Türkçe](https://semust.com/ozellikler/mcp?utm_source=github&utm_medium=referral&utm_campaign=social-media-mcp&utm_content=learn_more)
 - [Semust MCP installation guide](https://semust.com/en/docs/mcp/installation?utm_source=github&utm_medium=referral&utm_campaign=social-media-mcp&utm_content=learn_more) · [Kurulum rehberi (Türkçe)](https://semust.com/docs/mcp/installation?utm_source=github&utm_medium=referral&utm_campaign=social-media-mcp&utm_content=learn_more)
 - [Social media tool reference](https://semust.com/en/docs/mcp/tools/social?utm_source=github&utm_medium=referral&utm_campaign=social-media-mcp&utm_content=learn_more) · [Türkçe](https://semust.com/docs/mcp/tools/social?utm_source=github&utm_medium=referral&utm_campaign=social-media-mcp&utm_content=learn_more)
 - [Example workflows](https://semust.com/en/docs/mcp/guides/example-workflows?utm_source=github&utm_medium=referral&utm_campaign=social-media-mcp&utm_content=learn_more)
